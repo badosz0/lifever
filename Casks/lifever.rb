@@ -1,6 +1,6 @@
 cask "lifever" do
-  version "0.1.20"
-  sha256 "5f2f62098bb1338b1821d7d2a3dadd6dc8d46033ca230659211fb8ec021c1ca6"
+  version "0.1.21"
+  sha256 "56082a2e5c21c258997a5ccad9865b98ad1fc745ba1f57e35eb468567210c0b2"
 
   url "https://github.com/badosz0/lifever/releases/download/v#{version}/Lifever-#{version}-macOS-universal.dmg",
       verified: "github.com/badosz0/lifever/"
