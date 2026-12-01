@@ -43,7 +43,7 @@ export function SettingsCollectionRow({
     else if (next !== name) onNameChange(next);
   };
   return (
-    <div className="flex min-h-[76px] items-center gap-3 px-3 py-3 sm:px-4">
+    <div className="flex min-h-14 items-center gap-2 py-2">
       <ColorPicker
         value={color}
         presets={presets}

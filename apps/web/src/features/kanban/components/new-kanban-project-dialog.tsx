@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { ColorPicker } from "@/components/ui/color-picker";
@@ -6,6 +6,8 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
+  DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -26,6 +28,7 @@ export function NewKanbanProjectDialog({
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [color, setColor] = useState("#3b82f6");
+  const formId = useId();
 
   useEffect(() => {
     if (!open) return;
@@ -42,15 +45,17 @@ export function NewKanbanProjectDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[440px]">
-        <DialogTitle>New project</DialogTitle>
-        <DialogDescription className="mt-1">
-          Start with a flexible three-step workflow. You can tune every status
-          and property later.
-        </DialogDescription>
+      <DialogContent className="flex max-h-[calc(100dvh-2rem)] max-w-[400px] flex-col p-0">
+        <DialogHeader>
+          <DialogTitle>New project</DialogTitle>
+          <DialogDescription className="mt-0.5">
+            Start with three statuses. Customize them anytime.
+          </DialogDescription>
+        </DialogHeader>
 
         <form
-          className="mt-5 space-y-4"
+          id={formId}
+          className="min-h-0 space-y-3 overflow-y-auto overscroll-contain px-5 py-4"
           onSubmit={(event) => {
             event.preventDefault();
             createProject();
@@ -91,22 +96,23 @@ export function NewKanbanProjectDialog({
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               placeholder="What are you hoping to move forward?"
-              className="min-h-20"
+              className="min-h-16"
             />
           </div>
-          <div className="flex justify-end gap-2 pt-1">
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={() => onOpenChange(false)}
-            >
-              Cancel
-            </Button>
-            <Button type="submit" disabled={!name.trim()}>
-              Create project
-            </Button>
-          </div>
         </form>
+        <DialogFooter>
+          <Button
+            size="sm"
+            type="button"
+            variant="ghost"
+            onClick={() => onOpenChange(false)}
+          >
+            Cancel
+          </Button>
+          <Button type="submit" form={formId} size="sm" disabled={!name.trim()}>
+            Create project
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

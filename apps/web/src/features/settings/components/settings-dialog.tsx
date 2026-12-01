@@ -68,7 +68,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
               description="System follows your device’s light and dark appearance."
             >
               <div
-                className="grid grid-cols-3 gap-3"
+                className="grid grid-cols-3 gap-2.5"
                 role="radiogroup"
                 aria-label="Theme"
               >
@@ -82,10 +82,10 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                       checked={theme === id}
                       onChange={() => setTheme(id)}
                     />
-                    <span className="block overflow-hidden rounded-2xl border border-border bg-card p-2 outline-none transition-[border-color,box-shadow] duration-150 peer-checked:border-primary peer-checked:ring-2 peer-checked:ring-primary/15 peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background motion-reduce:transition-none">
+                    <span className="block overflow-hidden rounded-lg border border-border/70 p-1.5 outline-none transition-[border-color,box-shadow] duration-150 peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary/30 peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background motion-reduce:transition-none">
                       <span
                         className={cn(
-                          "relative mb-3 flex h-24 overflow-hidden rounded-xl border border-black/10 sm:h-32",
+                          "relative mb-2 flex h-16 overflow-hidden rounded border border-black/10 sm:h-20",
                           id === "dark" ? "bg-zinc-900" : "bg-white",
                         )}
                       >
@@ -98,27 +98,27 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                             id === "dark" ? "bg-white/5" : "bg-zinc-100",
                           )}
                         />
-                        <span className="relative flex flex-1 flex-col gap-2 p-3 sm:p-4">
-                          <span className="h-2 w-2/3 rounded-full bg-blue-500/65" />
+                        <span className="relative flex flex-1 flex-col gap-1.5 p-2 sm:p-3">
+                          <span className="h-1.5 w-2/3 rounded-full bg-blue-500/65" />
                           <span
                             className={cn(
-                              "h-1.5 rounded-full",
+                              "h-1 rounded-full",
                               id === "dark" ? "bg-white/20" : "bg-zinc-300",
                             )}
                           />
                           <span
                             className={cn(
-                              "h-1.5 w-3/4 rounded-full",
+                              "h-1 w-3/4 rounded-full",
                               id === "dark" ? "bg-white/10" : "bg-zinc-200",
                             )}
                           />
                         </span>
                       </span>
-                      <span className="flex items-center gap-2 px-1 pb-1 text-xs font-medium sm:text-sm">
-                        <Icon className="size-4 shrink-0 text-muted-foreground" />
+                      <span className="flex items-center gap-1.5 px-0.5 pb-0.5 text-xs font-medium">
+                        <Icon className="size-3.5 shrink-0 text-muted-foreground" />
                         {label}
                         {theme === id ? (
-                          <Check className="ml-auto size-3.5 text-primary" />
+                          <Check className="ml-auto size-3 shrink-0 text-primary" />
                         ) : null}
                       </span>
                     </span>
@@ -190,14 +190,14 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                 </SettingsGroup>
               </SettingsSection>
               <SettingsSection title="Preview">
-                <div className="rounded-2xl border border-primary/15 bg-primary/5 px-5 py-6">
-                  <p className="text-sm font-medium text-muted-foreground">
+                <div className="rounded-lg bg-muted/40 px-4 py-3">
+                  <p className="text-xs text-muted-foreground">
                     Your dates and times will look like this
                   </p>
-                  <p className="mt-3 text-xl leading-8 font-semibold tracking-[-0.02em] tabular-nums">
-                    {formatUserDate(previewDate, dateFormat)}
-                    <span className="mx-3 text-muted-foreground/40">·</span>
-                    {formatUserTime(previewDate, timeFormat)}
+                  <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-base leading-6 font-medium tabular-nums">
+                    <span>{formatUserDate(previewDate, dateFormat)}</span>
+                    <span className="text-muted-foreground/40">·</span>
+                    <span>{formatUserTime(previewDate, timeFormat)}</span>
                   </p>
                 </div>
               </SettingsSection>
@@ -229,7 +229,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                   >
                     <Mail className="size-5 text-muted-foreground" />
                   </SettingsRow>
-                  <div className="px-5 py-4 text-[13px] leading-6 text-muted-foreground">
+                  <div className="py-3 text-xs leading-5 text-muted-foreground">
                     {isDemoMode
                       ? "Preview changes are temporary. Sign in to use your own data."
                       : "Your reminders, calendars, notes, projects, and preferences follow you when you sign in on another device."}

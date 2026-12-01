@@ -47,6 +47,18 @@ export const createRemindersRoutes = ({
       );
     }
 
+    const existing = await prisma.reminder.findUnique({
+      where: { id: parsed.data.id },
+      select: { ...reminderSelect, userId: true },
+    });
+    if (existing) {
+      if (existing.userId !== session.user.id) {
+        return context.json({ error: "Reminder id is already in use" }, 409);
+      }
+      const { userId: _userId, ...reminder } = existing;
+      return context.json({ reminder });
+    }
+
     if (parsed.data.listId) {
       const list = await prisma.reminderList.findFirst({
         where: { id: parsed.data.listId, userId: session.user.id },

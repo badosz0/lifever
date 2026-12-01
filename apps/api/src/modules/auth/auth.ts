@@ -1,3 +1,4 @@
+import { expo } from "@better-auth/expo";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { bearer, oauthPopup } from "better-auth/plugins";
@@ -5,7 +6,11 @@ import { bearer, oauthPopup } from "better-auth/plugins";
 import type { ApiConfig } from "../../config/env.js";
 import type { AppPrisma } from "../../db/types.js";
 
-const desktopOrigins = ["tauri://localhost", "https://tauri.localhost"];
+const nativeOrigins = [
+  "tauri://localhost",
+  "https://tauri.localhost",
+  "lifever://",
+];
 
 type AuthDependencies = {
   config: ApiConfig;
@@ -24,8 +29,8 @@ export const createAuth = ({ config, prisma }: AuthDependencies) => {
     database: prismaAdapter(prisma, {
       provider: config.databaseProvider,
     }),
-    plugins: [oauthPopup(), bearer()],
-    trustedOrigins: [config.webUrl, ...desktopOrigins],
+    plugins: [expo(), oauthPopup(), bearer()],
+    trustedOrigins: [config.webUrl, ...nativeOrigins],
     socialProviders: discordIsConfigured
       ? {
           discord: {

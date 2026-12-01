@@ -92,7 +92,7 @@ export function KanbanProjectSettingsDialog({
               <>
                 <SettingsSection title="Project details">
                   <SettingsGroup>
-                    <div className="space-y-5 p-5">
+                    <div className="space-y-4 py-3">
                       <div>
                         <label
                           htmlFor="project-settings-name"
@@ -137,7 +137,7 @@ export function KanbanProjectSettingsDialog({
                               description: event.target.value,
                             })
                           }
-                          className="min-h-28"
+                          className="min-h-20"
                           placeholder="What are you working toward?"
                         />
                       </div>
@@ -149,7 +149,7 @@ export function KanbanProjectSettingsDialog({
                   destructive
                   description="Permanently remove this project and every status, label, and card inside it."
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-destructive/20 bg-destructive/5 p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-destructive/15 bg-destructive/5 p-3">
                     <p className="min-w-0 flex-1 text-xs leading-5 text-muted-foreground">
                       {projects.length <= 1
                         ? "Create another project before deleting this one."
@@ -193,7 +193,7 @@ export function KanbanProjectSettingsDialog({
                   {projectColumns.map((column, index) => (
                     <div
                       key={column.id}
-                      className="overflow-hidden rounded-2xl border border-border/70 bg-card"
+                      className="overflow-hidden rounded-lg border border-border/60 px-3"
                     >
                       <SettingsCollectionRow
                         name={column.name}
@@ -215,7 +215,7 @@ export function KanbanProjectSettingsDialog({
                             toast.error("A project needs at least one status");
                         }}
                       />
-                      <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border/50 px-4 py-3">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border/50 py-2">
                         <label className="flex items-center gap-2 text-xs text-muted-foreground">
                           Card limit
                           <Input
@@ -317,7 +317,7 @@ export function KanbanProjectSettingsDialog({
                   <button
                     type="button"
                     onClick={() => setNewItemId(addLabel(project.id).id)}
-                    className="flex min-h-40 w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border bg-card text-sm text-muted-foreground outline-none hover:border-primary/40 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
+                    className="flex min-h-28 w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border text-[13px] text-muted-foreground outline-none hover:border-primary/40 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <Tags className="mb-1 size-6" />
                     Add your first label

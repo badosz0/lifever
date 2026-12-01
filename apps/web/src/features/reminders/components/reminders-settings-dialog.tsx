@@ -85,8 +85,8 @@ export function RemindersSettingsDialog({
               destructive
               description="Permanently delete completed reminders from all your devices. Active reminders stay in place."
             >
-              <div className="space-y-5 rounded-2xl border border-destructive/20 bg-destructive/5 p-5">
-                <p className="text-sm font-medium">
+              <div className="space-y-3 rounded-lg border border-destructive/15 bg-destructive/5 p-3">
+                <p className="text-[13px] font-medium">
                   {completedCount
                     ? `${completedCount} completed ${completedCount === 1 ? "reminder" : "reminders"}`
                     : "No completed reminders to delete"}

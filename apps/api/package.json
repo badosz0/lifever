@@ -1,6 +1,6 @@
 {
   "name": "@lifever/api",
-  "version": "0.1.20",
+  "version": "0.1.21",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,9 @@
     "check": "tsc --noEmit"
   },
   "dependencies": {
+    "@better-auth/expo": "1.6.24",
     "@better-auth/prisma-adapter": "1.6.24",
+    "@lifever/contracts": "workspace:*",
     "@prisma/adapter-d1": "7.9.0",
     "@prisma/client": "7.9.0",
     "better-auth": "1.6.24",

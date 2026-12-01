@@ -1,10 +1,14 @@
 packages:
   - apps/*
+  - packages/*
+overrides:
+  lightningcss: 1.30.1
 allowBuilds:
   '@prisma/engines': true
   esbuild: true
   prisma: true
   sharp: true
+  unrs-resolver: true
   workerd: true
 minimumReleaseAgeExclude:
   - '@next/env@16.2.12'
@@ -17,3 +21,6 @@ minimumReleaseAgeExclude:
   - '@next/swc-win32-arm64-msvc@16.2.12'
   - '@next/swc-win32-x64-msvc@16.2.12'
   - next@16.2.12
+  - expo-widgets@57.0.15
+patchedDependencies:
+  expo-modules-jsi@57.0.6: patches/expo-modules-jsi@57.0.6.patch

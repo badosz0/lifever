@@ -17,6 +17,8 @@ const packagePaths = [
   "apps/api/package.json",
   "apps/web/package.json",
   "apps/desktop/package.json",
+  "apps/mobile/package.json",
+  "packages/contracts/package.json",
 ];
 
 for (const relativePath of packagePaths) {
@@ -25,6 +27,11 @@ for (const relativePath of packagePaths) {
   packageJson.version = version;
   await writeFile(filePath, `${JSON.stringify(packageJson, null, 2)}\n`);
 }
+
+const mobileConfigPath = path.join(projectRoot, "apps/mobile/app.json");
+const mobileConfig = JSON.parse(await readFile(mobileConfigPath, "utf8"));
+mobileConfig.expo.version = version;
+await writeFile(mobileConfigPath, `${JSON.stringify(mobileConfig, null, 2)}\n`);
 
 const tauriConfigPath = path.join(
   projectRoot,
@@ -46,7 +53,7 @@ const nextCargoManifest = cargoManifest.replace(
   /(\[package\]\s+name = "lifever"\s+version = ")[^"]+(")/,
   `$1${version}$2`,
 );
-if (nextCargoManifest === cargoManifest) {
+if (!/\[package\]\s+name = "lifever"\s+version = "[^"]+"/.test(cargoManifest)) {
   throw new Error("Could not update the Lifever version in Cargo.toml.");
 }
 await writeFile(cargoManifestPath, nextCargoManifest);
@@ -60,7 +67,7 @@ const nextCargoLock = cargoLock.replace(
   /(\[\[package\]\]\s+name = "lifever"\s+version = ")[^"]+(")/,
   `$1${version}$2`,
 );
-if (nextCargoLock === cargoLock) {
+if (!/\[\[package\]\]\s+name = "lifever"\s+version = "[^"]+"/.test(cargoLock)) {
   throw new Error("Could not update the Lifever version in Cargo.lock.");
 }
 await writeFile(cargoLockPath, nextCargoLock);

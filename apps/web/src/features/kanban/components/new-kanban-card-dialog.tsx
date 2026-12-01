@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
@@ -7,6 +7,8 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
+  DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -58,6 +60,7 @@ export function NewKanbanCardDialog({
   const [priority, setPriority] = useState<KanbanPriority>("none");
   const [dueDate, setDueDate] = useState("");
   const [labelIds, setLabelIds] = useState<string[]>([]);
+  const formId = useId();
 
   useOnOpen(open, () => {
     setTitle("");
@@ -99,16 +102,17 @@ export function NewKanbanCardDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[min(720px,calc(100dvh-2rem))] max-w-[500px] overflow-visible p-0">
-        <div className="px-5 pt-5 pr-12">
+      <DialogContent className="flex max-h-[calc(100dvh-2rem)] max-w-[440px] flex-col overflow-visible p-0">
+        <DialogHeader>
           <DialogTitle>New card</DialogTitle>
-          <DialogDescription className="mt-1">
-            Capture the work now; refine its details whenever you need.
+          <DialogDescription className="mt-0.5">
+            Add a task to your project.
           </DialogDescription>
-        </div>
+        </DialogHeader>
 
         <form
-          className="mt-4 max-h-[min(590px,calc(100dvh-9rem))] space-y-4 overflow-y-auto px-5 pt-1 pb-5"
+          id={formId}
+          className="min-h-0 space-y-3 overflow-y-auto overscroll-contain px-5 py-4"
           onSubmit={(event) => {
             event.preventDefault();
             createCard();
@@ -141,11 +145,11 @@ export function NewKanbanCardDialog({
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               placeholder="Add useful context, a decision, or a next step"
-              className="min-h-24"
+              className="min-h-16"
             />
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 min-[360px]:grid-cols-2 [&>div]:min-w-0">
             <div>
               <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
                 Status
@@ -214,20 +218,20 @@ export function NewKanbanCardDialog({
               />
             </div>
           </div>
-
-          <div className="flex justify-end gap-2 pt-1">
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={() => onOpenChange(false)}
-            >
-              Cancel
-            </Button>
-            <Button type="submit" disabled={!title.trim() || !columnId}>
-              Add card
-            </Button>
-          </div>
         </form>
+        <DialogFooter>
+          <Button
+            size="sm"
+            type="button"
+            variant="ghost"
+            onClick={() => onOpenChange(false)}
+          >
+            Cancel
+          </Button>
+          <Button type="submit" form={formId} size="sm" disabled={!title.trim() || !columnId}>
+            Add card
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

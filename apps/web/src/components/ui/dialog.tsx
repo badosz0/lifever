@@ -35,7 +35,7 @@ export function DialogContent({
       <DialogOverlay />
       <DialogPrimitive.Content
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-border bg-popover p-5 shadow-2xl outline-none transition-[opacity,transform] duration-200 ease-[cubic-bezier(.23,1,.32,1)] data-[state=closed]:scale-[.97] data-[state=closed]:opacity-0 motion-reduce:transition-opacity",
+          "fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border bg-popover p-5 shadow-xl outline-none transition-[opacity,transform] duration-200 ease-[cubic-bezier(.23,1,.32,1)] data-[state=closed]:scale-[.97] data-[state=closed]:opacity-0 motion-reduce:transition-opacity",
           className,
         )}
         {...props}
@@ -55,7 +55,7 @@ export function DialogContent({
 export function DialogTitle({ className, ...props }: ComponentProps<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
-      className={cn("text-base font-semibold tracking-[-0.01em]", className)}
+      className={cn("text-sm font-semibold tracking-[-0.01em]", className)}
       {...props}
     />
   );
@@ -67,7 +67,25 @@ export function DialogDescription({
 }: ComponentProps<typeof DialogPrimitive.Description>) {
   return (
     <DialogPrimitive.Description
-      className={cn("text-sm leading-relaxed text-muted-foreground", className)}
+      className={cn("text-xs leading-5 text-muted-foreground", className)}
+      {...props}
+    />
+  );
+}
+
+export function DialogHeader({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={cn("shrink-0 rounded-t-xl border-b border-border/60 px-5 py-3.5 pr-14", className)}
+      {...props}
+    />
+  );
+}
+
+export function DialogFooter({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={cn("flex shrink-0 justify-end gap-2 rounded-b-xl border-t border-border/60 px-5 py-2.5", className)}
       {...props}
     />
   );

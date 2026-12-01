@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   CalendarPlus,
   CalendarRange,
   Clock3,
@@ -14,6 +13,8 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
+  DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -80,6 +81,7 @@ export function NewCalendarEventDialog({
   const endId = useId();
   const locationId = useId();
   const notesId = useId();
+  const formId = useId();
 
   const range = useMemo(() => {
     return getEventRangeFromInputs(
@@ -207,18 +209,20 @@ export function NewCalendarEventDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[560px] overflow-visible p-0">
-        <div className="border-b border-border/60 px-5 pt-5 pb-4">
-          <div className="mb-3 flex size-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-500">
-            <CalendarPlus className="size-[18px]" />
+      <DialogContent className="flex max-h-[calc(100dvh-2rem)] max-w-[560px] flex-col overflow-visible p-0">
+        <DialogHeader className="flex items-center gap-2.5">
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-500">
+            <CalendarPlus className="size-4" />
           </div>
-          <DialogTitle>New event</DialogTitle>
-          <DialogDescription className="mt-1">
-            Make time for what matters.
-          </DialogDescription>
-        </div>
+          <div>
+            <DialogTitle>New event</DialogTitle>
+            <DialogDescription className="mt-0.5">
+              Add an event to your calendar.
+            </DialogDescription>
+          </div>
+        </DialogHeader>
 
-        <form onSubmit={submit} className="max-h-[min(72vh,620px)] overflow-y-auto px-5 pt-4 pb-5">
+        <form id={formId} onSubmit={submit} className="min-h-0 overflow-y-auto overscroll-contain px-5 py-4">
           <div>
             <label htmlFor={titleId} className="mb-1.5 block text-xs font-medium text-muted-foreground">
               Event name
@@ -230,14 +234,13 @@ export function NewCalendarEventDialog({
               placeholder="What’s happening?"
               autoFocus
               maxLength={160}
-              className="h-10"
             />
           </div>
 
-          <div className="mt-4 rounded-xl border border-border bg-card p-3">
-            <div className="grid grid-cols-[minmax(0,1fr)_24px_minmax(0,1fr)] items-end gap-2">
+          <div className="mt-3 border-y border-border/60 py-3">
+            <div className="grid items-end gap-3 sm:grid-cols-2">
               <div className="min-w-0">
-                <p className="mb-2 text-[10px] font-semibold tracking-[0.06em] text-muted-foreground uppercase">
+                <p className="mb-1.5 text-xs font-medium text-muted-foreground">
                   Starts
                 </p>
                 <div className="grid grid-cols-[minmax(0,1fr)_92px] gap-2">
@@ -272,13 +275,8 @@ export function NewCalendarEventDialog({
                 </div>
               </div>
 
-              <ArrowRight
-                className="mb-2.5 size-4 justify-self-center text-muted-foreground/70"
-                aria-hidden="true"
-              />
-
               <div className="min-w-0">
-                <p className="mb-2 text-[10px] font-semibold tracking-[0.06em] text-muted-foreground uppercase">
+                <p className="mb-1.5 text-xs font-medium text-muted-foreground">
                   Ends
                 </p>
                 <div className="grid grid-cols-[minmax(0,1fr)_92px] gap-2">
@@ -328,21 +326,20 @@ export function NewCalendarEventDialog({
             ) : null}
           </div>
 
-          <div className="mt-4">
-            <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
-              Calendar
-            </label>
-            <CalendarCollectionSelect
-              value={calendarId}
-              onValueChange={setCalendarId}
-              writableOnly
-              ariaLabel="New event calendar"
-            />
-          </div>
-
-          {selectedCalendar?.source === "lifever" ? (
-            <>
-              <div className="mt-4">
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className="min-w-0">
+              <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
+                Calendar
+              </label>
+              <CalendarCollectionSelect
+                value={calendarId}
+                onValueChange={setCalendarId}
+                writableOnly
+                ariaLabel="New event calendar"
+              />
+            </div>
+            {selectedCalendar?.source === "lifever" ? (
+              <div className="min-w-0">
                 <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
                   Category
                 </label>
@@ -353,8 +350,12 @@ export function NewCalendarEventDialog({
                   ariaLabel="New event category"
                 />
               </div>
+            ) : null}
+          </div>
 
-              <div className="mt-4">
+          {selectedCalendar?.source === "lifever" ? (
+            <div className="mt-3 grid items-center gap-3 border-b border-border/60 pb-3 sm:grid-cols-2">
+              <div className="min-w-0">
                 <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
                   Event color
                 </label>
@@ -368,9 +369,9 @@ export function NewCalendarEventDialog({
               <CalendarEventAlertToggle
                 checked={alertsEnabled}
                 onCheckedChange={setAlertsEnabled}
-                className="mt-4"
+                className="min-h-0 rounded-none border-0 bg-transparent p-0 [&>span:first-child]:hidden"
               />
-            </>
+            </div>
           ) : selectedCalendar?.source === "google" ? (
             <p className="mt-3 text-[10px] leading-4 text-muted-foreground">
               This event will be created in Google Calendar and use that
@@ -378,7 +379,7 @@ export function NewCalendarEventDialog({
             </p>
           ) : null}
 
-          <div className="mt-4">
+          <div className="mt-3">
             <label htmlFor={locationId} className="mb-1.5 block text-xs font-medium text-muted-foreground">
               Location <span className="font-normal text-muted-foreground/65">optional</span>
             </label>
@@ -388,22 +389,21 @@ export function NewCalendarEventDialog({
             </div>
           </div>
 
-          <div className="mt-4">
+          <div className="mt-3">
             <label htmlFor={notesId} className="mb-1.5 block text-xs font-medium text-muted-foreground">
               Notes <span className="font-normal text-muted-foreground/65">optional</span>
             </label>
-            <Textarea id={notesId} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Add context" className="min-h-20" />
-          </div>
-
-          <div className="mt-5 flex justify-end gap-2">
-            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
-            </Button>
-            <Button type="submit" disabled={!title.trim() || !range.valid}>
-              Add event
-            </Button>
+            <Textarea id={notesId} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Add context" className="min-h-16" />
           </div>
         </form>
+        <DialogFooter>
+          <Button type="button" size="sm" variant="ghost" onClick={() => onOpenChange(false)}>
+            Cancel
+          </Button>
+          <Button type="submit" form={formId} size="sm" disabled={!title.trim() || !range.valid}>
+            Add event
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

@@ -1,0 +1,120 @@
+{
+  "expo": {
+    "name": "Lifever",
+    "slug": "lifever",
+    "version": "0.1.21",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "lifever",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": "./assets/images/icon.png",
+      "bundleIdentifier": "app.lifever.mobile",
+      "deploymentTarget": "17.0",
+      "supportsTablet": true,
+      "requireFullScreen": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSCalendarsFullAccessUsageDescription": "Lifever uses your calendars to show your complete day and keep events in sync.",
+        "NSRemindersFullAccessUsageDescription": "Lifever uses your reminders to bring every task into one calm daily view.",
+        "NSUserNotificationsUsageDescription": "Lifever sends reminders you choose at the time you choose."
+      }
+    },
+    "android": {
+      "icon": "./assets/images/icon.png",
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.READ_CALENDAR",
+        "android.permission.WRITE_CALENDAR"
+      ]
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "./plugins/with-lifever-app-intents.js",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/images/icon.png",
+          "imageWidth": 92,
+          "dark": {
+            "backgroundColor": "#1C1C1E",
+            "image": "./assets/images/icon.png"
+          }
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Lifever uses your calendars to show your complete day and keep events in sync.",
+          "remindersPermission": "Lifever uses your reminders to bring every task into one calm daily view."
+        }
+      ],
+      "expo-notifications",
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "17.0"
+          }
+        }
+      ],
+      [
+        "expo-widgets",
+        {
+          "bundleIdentifier": "app.lifever.mobile.widgets",
+          "groupIdentifier": "group.app.lifever.mobile",
+          "widgets": [
+            {
+              "name": "DayGlance",
+              "displayName": "Lifever Day",
+              "description": "Your next event and most important reminders at a glance.",
+              "supportedFamilies": [
+                "systemSmall",
+                "systemMedium",
+                "accessoryCircular",
+                "accessoryRectangular",
+                "accessoryInline"
+              ]
+            }
+          ]
+        }
+      ],
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "ExpoWidgetsTarget",
+                  "bundleIdentifier": "app.lifever.mobile.widgets",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.app.lifever.mobile"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "projectId": "75a3e76d-1f18-4c48-a51c-9acc258c09a3"
+      }
+    },
+    "owner": "badosz"
+  }
+}

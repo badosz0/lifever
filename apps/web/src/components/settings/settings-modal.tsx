@@ -73,22 +73,25 @@ export function SettingsModal({
           )
             event.preventDefault();
         }}
-        className="flex h-[min(780px,calc(100dvh-1.5rem))] w-[calc(100%-1.5rem)] max-w-[1000px] flex-col gap-0 overflow-visible rounded-2xl p-0 sm:h-[min(780px,calc(100dvh-3rem))] sm:w-[calc(100%-3rem)] sm:rounded-[22px] [&>button:last-child]:top-5 [&>button:last-child]:right-5"
+        className={cn(
+          "flex max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] flex-col gap-0 overflow-visible rounded-xl p-0 sm:max-h-[calc(100dvh-3rem)] sm:w-[calc(100%-3rem)] [&>button:last-child]:top-3 [&>button:last-child]:right-3",
+          pages.length > 1 ? "h-[600px] max-w-[820px]" : "max-w-[640px]",
+        )}
       >
-        <header className="flex shrink-0 items-center gap-3.5 rounded-t-2xl sm:rounded-t-[22px] border-b border-border/60 bg-popover px-5 py-5 pr-16 sm:px-7 sm:py-6 sm:pr-16">
+        <header className="flex shrink-0 items-center gap-2.5 rounded-t-xl border-b border-border/60 px-4 py-3.5 pr-14 sm:px-5 sm:pr-14">
           <div
             className={cn(
-              "flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary",
+              "flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary",
               iconClassName,
             )}
           >
-            <Icon className="size-5" strokeWidth={1.8} />
+            <Icon className="size-4" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
-            <DialogTitle className="text-lg tracking-[-0.025em]">
+            <DialogTitle className="text-sm tracking-[-0.01em]">
               {title}
             </DialogTitle>
-            <DialogDescription className="mt-1 text-[13px] leading-5 [overflow-wrap:anywhere]">
+            <DialogDescription className="mt-0.5 text-xs leading-4 [overflow-wrap:anywhere]">
               {description}
             </DialogDescription>
           </div>
@@ -98,7 +101,7 @@ export function SettingsModal({
           {pages.length > 1 ? (
             <nav
               aria-label={`${title} sections`}
-              className="flex shrink-0 gap-1 overflow-x-auto border-b border-border/60 bg-muted/45 p-2 md:w-[204px] md:flex-col md:gap-1.5 md:overflow-x-hidden md:overflow-y-auto md:border-r md:border-b-0 md:p-3"
+              className="flex shrink-0 gap-0.5 overflow-x-auto border-b border-border/60 bg-muted/20 p-2 md:w-[184px] md:flex-col md:overflow-x-hidden md:overflow-y-auto md:border-r md:border-b-0 md:py-3"
             >
               {pages.map((item) => {
                 const PageIcon = item.icon;
@@ -109,13 +112,13 @@ export function SettingsModal({
                     aria-current={page.id === item.id ? "page" : undefined}
                     onClick={() => setActivePage(item.id)}
                     className={cn(
-                      "flex min-h-10 shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] font-medium whitespace-nowrap outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
+                      "flex min-h-8 shrink-0 items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-medium whitespace-nowrap outline-none transition-[background-color,color,transform] duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring active:scale-[.98] motion-reduce:transition-none motion-reduce:active:scale-100",
                       page.id === item.id
-                        ? "bg-background text-primary shadow-[0_1px_3px_rgb(0_0_0/.07)]"
-                        : "text-muted-foreground hover:bg-background/65 hover:text-foreground",
+                        ? "bg-accent text-foreground"
+                        : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
                     )}
                   >
-                    <PageIcon className="size-4 shrink-0" strokeWidth={1.8} />
+                    <PageIcon className="size-3.5 shrink-0" strokeWidth={1.8} />
                     {item.label}
                   </button>
                 );
@@ -126,31 +129,31 @@ export function SettingsModal({
           <section
             key={page.id}
             aria-labelledby={headingId}
-            className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain bg-background px-5 py-6 sm:px-8 sm:py-8"
+            className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6 sm:py-6"
           >
             <div className="mx-auto w-full max-w-[720px]">
-              <div className="mb-7">
+              <div className="mb-5">
                 <h2
                   id={headingId}
-                  className="text-[22px] leading-7 font-semibold tracking-[-0.025em]"
+                  className="text-base leading-6 font-semibold tracking-[-0.02em]"
                 >
                   {page.label}
                 </h2>
-                <p className="mt-1.5 max-w-xl text-[13px] leading-5 text-muted-foreground">
+                <p className="mt-1 max-w-xl text-xs leading-5 text-muted-foreground">
                   {page.description}
                 </p>
               </div>
-              <div className="space-y-7">{page.content}</div>
+              <div className="space-y-5">{page.content}</div>
             </div>
           </section>
         </div>
 
-        <footer className="flex shrink-0 items-center justify-between gap-4 rounded-b-2xl sm:rounded-b-[22px] border-t border-border/60 bg-popover px-5 py-4 sm:px-7">
-          <div className="text-xs leading-5 text-muted-foreground">
+        <footer className="flex shrink-0 items-center justify-between gap-3 rounded-b-xl border-t border-border/60 px-4 py-2.5 sm:px-5">
+          <div className="text-[11px] leading-4 text-muted-foreground">
             {footer}
           </div>
           <DialogClose asChild>
-            <Button className="min-w-20">Done</Button>
+            <Button size="sm" variant="secondary" className="min-w-16">Done</Button>
           </DialogClose>
         </footer>
       </DialogContent>
@@ -173,13 +176,13 @@ export function SettingsSection({
 }) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className="space-y-3">
+    <section aria-labelledby={id} className="space-y-2">
       <div className="flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
         <div className="min-w-0 flex-1">
           <h3
             id={id}
             className={cn(
-              "text-sm font-semibold",
+              "text-xs font-semibold",
               destructive && "text-destructive",
             )}
           >
@@ -208,7 +211,7 @@ export function SettingsGroup({
   return (
     <div
       className={cn(
-        "divide-y divide-border/60 overflow-hidden rounded-2xl border border-border/70 bg-card",
+        "divide-y divide-border/60 border-y border-border/60",
         className,
       )}
     >
@@ -233,7 +236,7 @@ export function SettingsRow({
   return (
     <div
       className={cn(
-        "flex gap-x-6 gap-y-3 px-4 py-4 sm:px-5",
+        "flex gap-x-4 gap-y-2 py-3",
         inline ? "items-center" : "flex-col sm:flex-row sm:items-center",
       )}
     >
@@ -249,7 +252,7 @@ export function SettingsRow({
           <p className="text-[13px] leading-5 font-medium">{title}</p>
         )}
         {description ? (
-          <p className="mt-1 text-xs leading-5 text-muted-foreground">
+          <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
             {description}
           </p>
         ) : null}
@@ -257,7 +260,7 @@ export function SettingsRow({
       <div
         className={cn(
           "min-w-0 shrink-0 [&_[role=combobox]>span:first-child]:truncate",
-          !inline && "w-full sm:w-[190px]",
+          !inline && "w-full sm:w-[176px]",
         )}
       >
         {children}

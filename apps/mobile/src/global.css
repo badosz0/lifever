@@ -1,0 +1,17 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+@import "nativewind/theme";
+
+@theme {
+  --color-lifever: #007aff;
+  --color-lifever-dark: #0a84ff;
+  --color-canvas: #ffffff;
+  --color-canvas-dark: #1c1c1e;
+  --color-ink: #1d1d1f;
+  --color-ink-dark: #f5f5f7;
+  --color-muted: #6e6e73;
+  --color-muted-dark: #a1a1a6;
+  --color-divider: rgba(60, 60, 67, 0.16);
+  --color-divider-dark: rgba(84, 84, 88, 0.52);
+}

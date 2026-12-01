@@ -32,16 +32,16 @@ export function HomeSettingsDialog({
         return (
           <div
             key={app.id}
-            className="flex min-h-[84px] items-center gap-4 px-4 py-4 sm:px-5"
+            className="flex min-h-16 items-center gap-3 py-3"
           >
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground">
-              <Icon className="size-[18px]" strokeWidth={1.8} />
+            <div className="flex size-7 shrink-0 items-center justify-center text-muted-foreground">
+              <Icon className="size-4" strokeWidth={1.8} />
             </div>
             <div className="min-w-0 flex-1">
-              <label htmlFor={id} className="text-sm font-medium">
+              <label htmlFor={id} className="block text-[13px] leading-5 font-medium">
                 {app.label}
               </label>
-              <p className="mt-1 text-xs leading-5 text-muted-foreground">
+              <p className="mt-0.5 text-xs leading-4 text-muted-foreground">
                 {home && !enabled
                   ? "Enable this app to show its summary on Home."
                   : descriptions[app.id]}
